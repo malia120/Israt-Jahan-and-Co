@@ -1,4 +1,5 @@
 import React from 'react';
+import Handshake from '../Images/handshake.jpg';
 
 function About() {
     return (
@@ -21,12 +22,7 @@ function About() {
                     </p>
                 </div>
 
-                {/* TO DO: when you have a photo, save it in the Images folder as team.jpg.
-                    Add this line at the top of this file:
-                        import Team from '../Images/team.jpg';
-                    Then replace the <div> below with:
-                        <img src={Team} className="about-photo" alt="Our team" /> */}
-                <div className="about-photo">Photo of the team or office</div>
+                <img src={Handshake} className="about-photo" alt="Two people shaking hands" />
             </div>
         </section>
     );

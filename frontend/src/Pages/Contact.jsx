@@ -1,6 +1,6 @@
 import React from 'react';
 
-// TO DO: replace the words in [BRACKETS] with the real details.
+// The tel: and mailto: links let people tap to call or email.
 function Contact() {
     return (
         <section id="contact" className="section">
@@ -14,13 +14,17 @@ function Contact() {
                 </div>
                 <dl className="contact-details">
                     <dt>Phone</dt>
-                    <dd>[PHONE NUMBER]</dd>
+                    <dd>
+                        <a href="tel:+442030911051">020 3091 1051</a><br />
+                        <a href="tel:+447394233679">0739 423 3679</a><br />
+                        <a href="tel:+447720922546">0772 092 2546</a>
+                    </dd>
                     <dt>Email</dt>
-                    <dd>[EMAIL ADDRESS]</dd>
-                    <dt>Address</dt>
-                    <dd>[STREET ADDRESS]<br />Dagenham RM9 5JB</dd>
+                    <dd><a href="mailto:info@isratjahan.co.uk">info@isratjahan.co.uk</a></dd>
+                    <dt>Area</dt>
+                    <dd>Dagenham, east London</dd>
                     <dt>Open</dt>
-                    <dd>[OPENING HOURS]</dd>
+                    <dd>9am to 5pm</dd>
                 </dl>
             </div>
         </section>
