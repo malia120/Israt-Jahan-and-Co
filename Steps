@@ -23,7 +23,11 @@ Step By step what i have done to create this website.
     equally, once the user clicks on the 'about' link, it redictes them to the about page, as the path is set as '/about'
 11) i then added the navigation componenent in App.jsx, which then displays the list of links on all pages.
 Errors I have experienced:
-1) whenever i try running my website, by doing npm start, it keeps saying "co/frontend/node_module/.bin" not recognised.
+12) whenever i try running my website, by doing npm start, it keeps saying "co/frontend/node_module/.bin" not recognised.
     i had fixed this error message by renaming the folder from Israt Jahan & Co to Israt Jahan co, 
         & interfers with the command-line and seperates it.
+13) added styling to css, by:
+    creating my colour scheme, and naming them accordingly
+    adding a colour for my texts, adding font
+    i then updated the css for navbar
 

@@ -1,57 +1,408 @@
+/* ---------- Colours and fonts (change them here, once) ---------- */
 :root {
-    --first-color: #98bed6;
-    --second-color: #325290;
-    --third-color: #050058;
-    --forth-color: #f2d780;
-    --body-color: #EDFAFF;
-    --text-color: #000000; 
-    --body-font: Arial, sans-serif; 
-    --button-bg: var(--first-color);
-    --button-hover-bg: var(--second-color);
-    --button-text-color: #fff;
+    --first-color: #98bed6;   /* light blue: thin lines */
+    --second-color: #284b95;  /* logo blue: links and buttons */
+    --third-color: #050058;   /* dark blue: headings and dark areas */
+    --forth-color: #f2d780;   /* yellow: tax dates */
+    --logo-orange: #df7232;   /* outline when you use the Tab key */
+    --body-color: #dcedf8;    /* pale blue: background at the top */
+    --pale-color: #f3f8fc;    /* very pale blue: services background */
+    --text-color: #1c2440;
+    --body-font: 'Public Sans', sans-serif;
+    --heading-font: 'Crimson Pro', serif;
+}
+
+/* ---------- Whole page ---------- */
+* {
     box-sizing: border-box;
 }
 
-.Navbar {
-    width: 98vw;
-    height: 98vh;
-    background-image: linear-gradient(rgba(0,0,0,0), transparent), url(Images/background.jpg);
-    background-size: cover;
-    background-position: center;
-    padding: 0;
-    position: relative;
+html {
+    scroll-behavior: smooth;
 }
 
-.Logo {
-    width: auto; 
-    height: 50px; 
-    position: absolute;
-    left: 50px;
+body {
+    margin: 0;
+    background: #ffffff;
+    color: var(--text-color);
+    font-family: var(--body-font);
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+h1, h2, h3 {
+    font-family: var(--heading-font);
+    font-weight: 600;
+    color: var(--third-color);
+}
+
+h2 {
+    font-size: 48px;
+    line-height: 1.08;
+}
+
+a {
+    color: var(--second-color);
+}
+
+a:hover {
+    color: var(--third-color);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--logo-orange);
+    outline-offset: 3px;
+}
+
+/* Keeps the content in the middle, with space at the sides */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+.section {
+    padding: 104px 0;
+}
+
+.two-columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 80px;
+}
+
+.large-text {
+    font-size: 19px;
+}
+
+/* ---------- Menu at the top ---------- */
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 32px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.logo {
+    display: block;
+    width: 300px;
+    max-width: 100%;
+    height: auto;
 }
 
 .navigation {
     display: flex;
-    justify-content: flex-end;
-    list-style: none; 
-    padding: 0; 
+    flex-wrap: wrap;
+    gap: 4px 28px;
     margin: 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 500;
 }
 
-.navigation li {
-    margin: 0 10px; 
+.navigation a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
 }
 
-button {
-    background-color: var(white);
+/* ---------- Home ---------- */
+.home {
+    position: relative;
+    overflow: hidden;
+    padding: 104px 0 128px;
+    background: var(--body-color);
+}
+
+.home-photo {
+    position: absolute;
+    right: -12%;
+    bottom: 0;
+    width: 78%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 100%;
+    /* mixes the white photo with the blue background */
+    mix-blend-mode: multiply;
+    /* fades the left edge of the photo */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 35%);
+    mask-image: linear-gradient(to right, transparent, #000 35%);
+}
+
+/* position: relative keeps the text in front of the photo */
+.home .container {
+    position: relative;
+}
+
+.home-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    max-width: 600px;
+}
+
+.home h1 {
+    font-size: clamp(44px, 6vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+.home p {
+    max-width: 480px;
+    font-size: 20px;
+    line-height: 1.55;
+}
+
+.home-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+}
+
+.button,
+.text-link {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    font-weight: 600;
+}
+
+.button {
+    padding: 0 28px;
+    border-radius: 4px;
+    background: var(--second-color);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.button:hover {
+    background: var(--third-color);
+    color: #ffffff;
+}
+
+.text-link {
+    text-underline-offset: 5px;
+}
+
+/* ---------- Tax dates ---------- */
+.dates {
+    padding: 56px 0 64px;
+    background: var(--third-color);
+    color: #ffffff;
+}
+
+.dates h2 {
+    margin-bottom: 32px;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.15;
+    color: #ffffff;
+}
+
+.dates-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 32px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dates-list li {
+    padding-top: 16px;
+    border-top: 2px solid var(--first-color);
+    font-size: 16px;
+}
+
+.dates-list strong {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--heading-font);
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--forth-color);
+}
+
+/* ---------- About ---------- */
+#about .two-columns {
+    align-items: center;
+}
+
+.about-text {
+    display: flex;
+    flex: 1 1 420px;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.about-photo {
+    display: flex;
+    flex: 1 1 380px;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    background: var(--body-color);
     color: var(--second-color);
-    border: none; 
-    padding: 10px 20px; 
-    cursor: pointer; 
-
-    font-size: 18px; 
-    
+    font-weight: 500;
 }
 
-button:hover {
-    background-color: var(--first-color);
+/* ---------- Services ---------- */
+.services {
+    background: var(--pale-color);
+}
+
+.services h2 {
+    margin-bottom: 48px;
+}
+
+.services-list {
+    border-top: 3px solid var(--second-color);
+    border-bottom: 3px double var(--second-color);
+}
+
+.service {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 48px;
+    padding: 28px 0;
+}
+
+/* a line between each service, but not above the first one */
+.service + .service {
+    border-top: 1px solid var(--first-color);
+}
+
+.service h3 {
+    flex: 1 1 280px;
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--second-color);
+}
+
+.service p {
+    flex: 2 1 420px;
+    min-width: 0;
+}
+
+/* ---------- Contact ---------- */
+.contact-text {
+    flex: 1 1 380px;
+    min-width: 0;
+}
+
+.contact-text h2 {
+    margin-bottom: 20px;
+}
+
+.contact-text p {
+    max-width: 440px;
+}
+
+.contact-details {
+    display: grid;
+    flex: 1 1 420px;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 18px 24px;
+    min-width: 0;
+    margin: 0;
+    font-size: 19px;
+}
+
+.contact-details dt {
+    color: #4a5578;
+}
+
+.contact-details dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    padding: 36px 0;
+    background: var(--third-color);
+    color: var(--body-color);
+    font-size: 15px;
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 40px;
+}
+
+.footer-name {
+    font-family: var(--heading-font);
+    font-size: 22px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 700px) {
+    .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .section {
+        padding: 64px 0;
+    }
+
+    h2 {
+        font-size: 38px;
+    }
+
+    .navigation {
+        gap: 0 20px;
+    }
+
+    /* the photo goes under the text, so the text is easy to read */
+    .home {
+        padding: 56px 0 300px;
+    }
+
+    .home-photo {
+        right: 0;
+        width: 100%;
+        height: 300px;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .about-photo {
+        flex-basis: 100%;
+    }
+}
+
+/* No smooth scrolling for people who turned off animations */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }

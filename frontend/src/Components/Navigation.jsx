@@ -1,24 +1,22 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import Home from '../Pages/Home';
-import About from '../Pages/About';
-import Contact from '../Pages/Contact';
-import Services from '../Pages/Services';
-import '../App.css';
-import Logo from'../Images/LOGO.png'
+import Logo from '../Images/LOGO.png';
 
-function Navigation () {
-    
-   return (
-    <div class="Navbar"> 
-        <img src={Logo} className="Logo" alt="Logo" />
-        <div class="navigation">
-            <li><Link to= '/'> <button>Home</button></Link></li>
-            <li><Link to='/about#about-us'><button>About</button></Link></li>
-            <li><Link to= '/contact'> <button>Contact</button></Link></li>
-            <li><Link to= '/services'><button> Services</button></Link></li>
-        </div>
-    </div>
+// href="#about" moves the page down to the part that has id="about".
+function Navigation() {
+    return (
+        <header className="container navbar">
+            <a href="#home" className="logo-link">
+                <img src={Logo} className="logo" alt="Israt Jahan & Co, accountant and tax advisor" />
+            </a>
+            <nav aria-label="Main">
+                <ul className="navigation">
+                    <li><a href="#about">About us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#dates">Tax dates</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
     );
 }
 

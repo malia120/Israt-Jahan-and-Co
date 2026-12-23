@@ -1,23 +1,29 @@
 import React from "react";
-import {BrowserRouter as Router, Routes, Route} from "react-router-dom";
-import Home from './Pages/Home';
-import About from './Pages/About'
-import Contact from "./Pages/Contact";
-import Services from "./Pages/Services";
+import './App.css';
 import Navigation from "./Components/Navigation";
+import TaxDates from "./Components/TaxDates";
+import Footer from "./Components/Footer";
+import Home from './Pages/Home';
+import About from './Pages/About';
+import Services from "./Pages/Services";
+import Contact from "./Pages/Contact";
 
+// The website is one long page.
+// Each component below is one part of the page, from top to bottom.
 function App() {
   return (
-    <Router>
+    <>
       <Navigation />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />}/>
-        <Route path="/contact" element={<Contact />}/>
-        <Route path="/services" element={<Services />}/>
-      </Routes>
-    </Router>
-  )
+      <main>
+        <Home />
+        <TaxDates />
+        <About />
+        <Services />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
 }
 
 export default App;
